@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document Straightener</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+        .container { max-width: 1000px; margin: auto; text-align: center; }
+        .images { display: flex; justify-content: space-around; margin-top: 20px; }
+        .images div { width: 45%; }
+        img { max-width: 100%; border: 1px solid #ccc; border-radius: 5px; }
+        .message { margin-top: 20px; color: green; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Document Straightener</h1>
+    <form action="/" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required>
+        <input type="submit" value="Preview">
+    </form>
+
+    {% if message %}
+    <p class="message">{{ message }}</p>
+    {% endif %}
+
+    {% if input_image and processed_image %}
+    <div class="images">
+        <div>
+            <h3>Original</h3>
+            <img src="data:image/jpeg;base64,{{ input_image }}">
+        </div>
+        <div>
+            <h3>Processed</h3>
+            <img src="data:image/jpeg;base64,{{ processed_image }}">
+        </div>
+    </div>
+
+    <!-- Download processed image directly -->
+    <form action="/download" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required>
+        <input type="submit" value="Download Processed">
+    </form>
+    {% endif %}
+</div>
+</body>
+</html>
